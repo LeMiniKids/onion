@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>DarkNet Portal</title>
+<style>
+    body {
+        background-color: black;
+        color: #00ff00;
+        font-family: "Courier New", monospace;
+        margin: 0;
+        padding: 0;
+        overflow-x: hidden;
+    }
+
+    header {
+        text-align: center;
+        padding: 20px;
+        border-bottom: 1px solid #00ff00;
+    }
+
+    h1 {
+        font-size: 40px;
+        text-shadow: 0 0 10px #00ff00;
+    }
+
+    .container {
+        padding: 30px;
+    }
+
+    .box {
+        border: 1px solid #00ff00;
+        padding: 20px;
+        margin-bottom: 20px;
+        background-color: rgba(0, 255, 0, 0.05);
+        box-shadow: 0 0 15px #00ff00;
+    }
+
+    button {
+        background: black;
+        border: 1px solid #00ff00;
+        color: #00ff00;
+        padding: 10px 20px;
+        cursor: pointer;
+        font-family: monospace;
+    }
+
+    button:hover {
+        background: #00ff00;
+        color: black;
+    }
+
+    .terminal {
+        background: black;
+        border: 1px solid #00ff00;
+        padding: 10px;
+        height: 150px;
+        overflow-y: auto;
+        margin-top: 20px;
+    }
+
+    .blink {
+        animation: blink 1s infinite;
+    }
+
+    @keyframes blink {
+        50% { opacity: 0; }
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>DARKNET ACCESS</h1>
+    <p>Anonymous Network Terminal</p>
+</header>
+
+<div class="container">
+
+    <div class="box">
+        <h2>Access Secure Node</h2>
+        <p>Status: <span class="blink">CONNECTED</span></p>
+        <button onclick="hack()">Initialize Protocol</button>
+    </div>
+
+    <div class="terminal" id="terminal">
+        > Waiting for command...
+    </div>
+
+</div>
+
+<script>
+function hack() {
+    const terminal = document.getElementById("terminal");
+    terminal.innerHTML = "";
+
+    let lines = [
+        "Establishing encrypted tunnel...",
+        "Bypassing firewall...",
+        "Injecting access key...",
+        "Decrypting hidden services...",
+        "Access Granted.",
+        "Welcome to DarkNet Portal."
+    ];
+
+    let i = 0;
+
+    let interval = setInterval(() => {
+        if (i < lines.length) {
+            terminal.innerHTML += "> " + lines[i] + "<br>";
+            i++;
+        } else {
+            clearInterval(interval);
+        }
+    }, 800);
+}
+</script>
+
+</body>
+</html>
